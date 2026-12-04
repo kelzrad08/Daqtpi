@@ -4,34 +4,194 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dreamscapes - Mindful Meditation</title>
-<link rel="stylesheet" href="style.css">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3209473338250523" crossorigin="anonymous"></script>
+<script async src="https://googlesyndication.com" crossorigin="anonymous"></script>
+<style>
+/* Dreamscapes Theme */
+body {
+    margin: 0;
+    font-family: "Georgia", serif;
+    background: #090a1a;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 60px 20px 10px;
+}
+
+header h1 {
+    font-size: 42px;
+    margin: 0 0 10px;
+}
+
+header p {
+    opacity: .75;
+    margin: 0;
+}
+
+/* Video Section */
+#videos {
+    padding: 60px 30px 80px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.section-label {
+    text-align: center;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: .7;
+    font-size: 13px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 48px;
+    margin: 10px 0 15px;
+}
+
+.section-desc {
+    text-align: center;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.6;
+    opacity: .8;
+}
+
+/* Video Grid */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+/* Video Cards */
+.video-card {
+    background: rgba(255, 255, 255, .05);
+    border-radius: 20px;
+    overflow: hidden;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: transform .3s;
+}
+
+.video-card:hover {
+    transform: translateY(-8px);
+}
+
+/* Video Player Area */
+.video-wrapper {
+    aspect-ratio: 16 / 9;
+    background: black;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.video-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+}
+
+.video-wrapper:hover img {
+    transform: scale(1.05);
+}
+
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Caption */
+.video-caption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+}
+
+.video-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #c9a7ff;
+    flex-shrink: 0;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    opacity: .6;
+    font-size: 14px;
+}
+</style>
 </head>
 <body>
 
-<!-- Main Title -->
 <header>
-<h1>Dreamscapes</h1>
-<p>A peaceful collection of relaxing journeys</p>
+  <h1>Dreamscapes</h1>
+  <p>A peaceful collection of relaxing journeys</p>
 </header>
 
-<!-- Videos -->
 <section id="videos">
-<p class="section-label">The Collection</p>
-<h2 class="section-title">Mindful Meditation</h2>
-<p class="section-desc">Each video is a gentle invitation — breathe, settle, and let yourself arrive.</p>
-
-<!-- JavaScript creates all videos here -->
-<div class="video-grid" id="videoGrid"></div>
+  <p class="section-label">The Collection</p>
+  <h2 class="section-title">Mindful Meditation</h2>
+  <p class="section-desc">Each video is a gentle invitation — breathe, settle, and let yourself arrive.</p>
+  <div class="video-grid" id="videoGrid"></div>
 </section>
 
 <footer>
-<p>© Dreamscapes</p>
+  <p>© Dreamscapes</p>
 </footer>
 
-<!-- IMPORTANT: videos.js comes first -->
-<script src="videos.js"></script>
-<script src="app.js"></script>
+<script>
+const videos = [
+    { id: "21URRLsh3AE", title: "Meditation · Vol. 01" },
+    { id: "5xaP_6xkwiw", title: "Meditation · Vol. 02" },
+    { id: "tPPSe9-lyzU", title: "Meditation · Vol. 03" },
+    { id: "HvrH246POZA", title: "Meditation · Vol. 04" },
+    { id: "SWyRAF6N4gY", title: "Meditation · Vol. 05" },
+    { id: "8vEPONBulpo", title: "Meditation · Vol. 06" },
+    { id: "p2JyPjDAiyY", title: "Meditation · Vol. 07" },
+    { id: "Sere-J84WO8", title: "Meditation · Vol. 08" },
+    { id: "W11ns1-ai1s", title: "Meditation · Vol. 09" },
+    { id: "1v1vHaQABhY", title: "Meditation · Vol. 10" },
+    { id: "WnBRd8uvzrQ", title: "Meditation · Vol. 11" },
+    { id: "N8ITXdVo_I4", title: "Meditation · Vol. 12" },
+    { id: "hMFZCsuQBIg", title: "Meditation · Vol. 13" },
+    { id: "Wk-QHiNfyfw", title: "Meditation · Vol. 14" },
+    { id: "KhaMKQtp8gI", title: "Meditation · Vol. 15" }
+];
+
+const grid = document.getElementById("videoGrid");
+
+videos.forEach(video => {
+    const card = document.createElement("div");
+    card.className = "video-card";
+    card.innerHTML = `
+        <div class="video-wrapper" data-id="${video.id}">
+            <img loading="lazy" src="https://i.ytimg.com/vi/${video.id}/hqdefault.jpg" alt="${video.title}">
+        </div>
+        <div class="video-caption">
+            <div class="video-dot"></div>
+            <span>${video.title}</span>
+        </div>
+    `;
+    grid.appendChild(card);
+});
+
+document.addEventListener("click", function (e) {
+    const wrapper = e.target.closest(".video-wrapper");
+    if (!wrapper || wrapper.querySelector("iframe")) return;
+    const id = wrapper.dataset.id;
+    wrapper.innerHTML = `
+        <iframe title="YouTube video player" src="https://www.youtube.com/embed/${id}?autoplay=1" allowfullscreen allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    `;
+});
+</script>
 
 </body>
 </html>
