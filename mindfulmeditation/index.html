@@ -192,6 +192,28 @@ document.addEventListener("click", function (e) {
     `;
 });
 </script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
 
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyClA9VG1tgFBaSiMaECByMcpcXbIxqxI4Q",
+    authDomain: "mindful-meditation-47b60.firebaseapp.com",
+    projectId: "mindful-meditation-47b60",
+    storageBucket: "mindful-meditation-47b60.firebasestorage.app",
+    messagingSenderId: "198758212946",
+    appId: "1:198758212946:web:b0f127738dd6519518468b",
+    measurementId: "G-3XMN4TMPMW"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
 </body>
 </html>
